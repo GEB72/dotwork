@@ -189,7 +189,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
   end,
 })
-vim.lsp.enable('jdtls')
+vim.lsp.enable({ 'jdtls', 'gopls', 'pyright', 'nixd' })
 
 -- Highlighted Yank
 vim.api.nvim_create_autocmd('TextYankPost', {

@@ -2,7 +2,7 @@
 
 ## Packages
 
-`flake.nix` Covers everything the configs below need except the projects' JDK (see `JAVA_HOME`). First run, after installing Nix:
+`flake.nix` Covers everything the configs below need, including Neovim's language servers, except the projects' language toolchains: the JDK (see `JAVA_HOME`) and Go. First run, after installing Nix:
 
 ```sh
 sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake .#work
@@ -42,6 +42,4 @@ Machine- and project-specific values stay out of the repo. Set them as plain `ex
 | `NVIM_MAVEN_ARGS` / `NVIM_GRADLE_ARGS` | Neovim build shortcuts | Extra arguments, e.g. to skip slow checks |
 | `NVIM_BUILD_TOOL` | Neovim build shortcuts | `maven` or `gradle`, only for projects that have both build files |
 | `CDPATH` | zsh, Neovim | Directories `cd`/`:tcd` search; Neovim also adds the loaded session's directory |
-| `FLAKE` | nix | UX for rebuilding nix-darwin without typing out the entire path
-
-tmux installs tpm and its plugins on first start.
+| `FLAKE` | nix, nixd | UX for rebuilding nix-darwin without typing out the entire path; nixd also completes nix-darwin options from it

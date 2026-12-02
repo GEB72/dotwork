@@ -14,6 +14,9 @@
 
       environment.systemPackages = with pkgs; [
         devenv
+        gopls
+        nixd
+        pyright
       ];
 
       homebrew = {
