@@ -1,0 +1,5 @@
+.zshrc
+.zprofile
+tmux/.config/tmux/plugins/
+Session.vim
+result

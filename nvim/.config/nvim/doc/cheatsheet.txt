@@ -1,0 +1,283 @@
+*cheatsheet.txt*	Personal Neovim cheat sheet
+
+Open with `:h cheatsheet`, jump to a section with `:h cheat-<section>`. Mnemonics are in [brackets].
+After editing this file run `:helptags ~/.config/nvim/doc` to rebuild tags.
+
+================================================================================================================================
+CONTENTS                                                                                                            *cheatsheet*
+
+  Patterns ....................................... |cheat-patterns|
+  Files .......................................... |cheat-files|
+  Buffers and tab pages .......................... |cheat-buffers|
+  Code navigation ................................ |cheat-code|
+  Completion ..................................... |cheat-complete|
+  Errors and problems ............................ |cheat-errors|
+  Search and quickfix ............................ |cheat-search|
+  Windows, panes and jumping back ................ |cheat-windows|
+  Editing ........................................ |cheat-editing|
+  Build and test ................................. |cheat-build|
+  Git ............................................ |cheat-git|
+  Sessions ....................................... |cheat-sessions|
+  IdeaVim to Neovim .............................. |cheat-ideavim|
+
+================================================================================================================================
+PATTERNS                                                                                                        *cheat-patterns*
+
+A few rules explain most keys below:
+
+  ]x / [x                 Next / previous x: ]d ]q ]b ]m ]l                     [diagnostic, quickfix, buffer, method, loclist]
+  ]X / [X                 Last / first: ]D ]Q                                   [uppercase = all the way]
+  g{x}                    Go: gd definition, gf file, gt tab, gO outline        [go]
+  gr{x}                   Language server: grr grn gra gri grt                  [go, refs / rename / actions / impl / type]
+  CTRL-W {x}              Window commands                                       [hjkl goes to a window, HJKL moves it there]
+  :c... / :l...           Quickfix list / location list                         [:copen / :lopen, ]q / ]l]
+  lower / Upper           Often this one / all, or forward / reverse            [t/T, n/N, ]d/]D]
+
+================================================================================================================================
+FILES                                                                                                              *cheat-files*
+
+|:find| fuzzy-matches names across the project (skips git-ignored files); include a `/` to match the path.
+
+  :find Name<Tab>         Open a file by name anywhere in the project           [find]
+  :find util/str<Tab>     Match against the path (directory + name)
+  :e dir/**/part<Tab>     Open by path                                          [edit]
+  :sp file / :vs file     Open in a horizontal / vertical split                 [split / vertical split]
+  :sf Name / :vert sf Name
+                          :find into a split                                    [split-find]
+  :e %:h/New.java         New file next to the current one                      [% = this file, :h = head (its directory)]
+  :e %:h:h/Name.java      File in the parent directory                          [head of head]
+  :saveas %:h/New.java    Copy the current file as a template for a sibling     [save as]
+  :w ++p                  Write, creating missing directories                   [parents]
+  gf / CTRL-W f           Open the file name under the cursor / in a split      [go file / window: file]
+  :browse oldfiles        Recent files
+
+|netrw| (`:Ex`, or `:e` on a directory) [Ex = explore]:
+  <CR>                    Enter directory or open file
+  -                       Parent directory                                      [like cd ..]
+  %  /  d                 New file / new directory                              [% = file, d = directory]
+  R  /  D                 Rename / delete
+  o  /  v                 Open in horizontal / vertical split                   [o opens below, like o in normal mode]
+  i                       Cycle listing style (one is a tree view)
+  gh                      Show / hide dotfiles                                  [go hidden]
+
+================================================================================================================================
+BUFFERS AND TAB PAGES                                                                                            *cheat-buffers*
+
+Buffer = open file (IntelliJ's tab), window = a view of one, tab page = a layout of windows.
+
+  :b part<Tab>            Jump to an open file by (fuzzy) name                  [buffer]
+  :ls, :b 12              List buffers / jump to buffer number 12               [list]
+  ]b [b                   Next / previous buffer
+  CTRL-^                  Toggle between the two most recent files              [^ = the alternate file, # in :e #]
+  CTRL-O / CTRL-I         Back / forward through the jumplist                   [O = older, I = the key next to it]
+  mA, then 'A             Pin a file with a mark and jump back                  [mark; uppercase = global, across files]
+  :bd                     Close the current buffer                              [buffer delete]
+  :%bd | e#               Close every buffer except the current one             [% = all, then edit # = the previous]
+  :ls +                   List buffers with unsaved changes ([+] = this one)    [+ = changed]
+  :w !diff % -            Show this buffer's unsaved changes vs the file        [write the buffer into diff, - = stdin]
+  :wa                     Write all modified buffers (<leader>W)                [write all]
+
+Tab pages, one per context (e.g. one per service):
+  :tabnew                 New tab page
+  gt / gT                 Next / previous tab page                              [go tab]
+  :tcd my-project         Working directory for this tab only                   [tab cd; :lcd = local to a window]
+  :tabclose               Close the tab page (its buffers stay open)
+
+================================================================================================================================
+CODE NAVIGATION                                                                                                     *cheat-code*
+
+Needs the language server. List results go to the |quickfix| list.
+
+  gd / CTRL-]             Go to definition (CTRL-W ] in a split)                [go definition / ] follows links, as in :help]
+  CTRL-T / CTRL-O         Back from a definition / back through jumplist        [T = tag stack, O = older]
+  grr                     Usages                                                [go, references]
+  gri                     Implementations                                       [go, implementation]
+  grt                     Type definition                                       [go, type]
+  gs                      Supertypes (type hierarchy)                           [go super]
+  K                       Docs popup                                            [Keyword lookup]
+  gO                      Symbols in this file (structure)                      [go Outline]
+  :tjump Name             Go to a class or symbol anywhere                      [tag jump]
+  ]m [m                   Next / previous method start                          [method]
+  gra                     Import, organize imports, quick fixes                 [go, actions]
+
+================================================================================================================================
+COMPLETION                                                                                                      *cheat-complete*
+
+Fuzzy, and opens as you type. CTRL-Y accepts and adds the import; <CR> does not accept.
+
+  :set ac!                Toggle the automatic menu                             [autocomplete; ! toggles]
+  CTRL-N / CTRL-P         Open the menu / next / previous item                  [next / previous]
+  CTRL-Y                  Accept the item (adds the import)                     [yes]
+  CTRL-E                  Cancel, restoring what you typed                      [exit]
+  CTRL-X {key}            Pick a completion source, then press its key
+  CTRL-X CTRL-O           Code suggestions only                                 [Omni]
+  CTRL-X CTRL-N           Words from this buffer only                           [Next word]
+  CTRL-X CTRL-F           File paths                                            [File]
+  CTRL-X CTRL-L           Whole lines                                           [Line]
+  CTRL-X CTRL-V           Vim commands (in config files)                        [Vim]
+
+================================================================================================================================
+ERRORS AND PROBLEMS                                                                                               *cheat-errors*
+
+Jumps show the message.
+
+  ]d [d                   Next / previous diagnostic                            [diagnostic]
+  ]D [D                   Last / first diagnostic in the file                   [uppercase = all the way]
+  CTRL-W d                Show the message under the cursor                     [window: diagnostic (a float)]
+  <leader>sd              All problems into the quickfix list (rerun after fixing)[show diagnostics]
+  :lua vim.diagnostic.setloclist()
+                          Problems in this file only (]l [l to step)            [l = location list, per window]
+  gra                     Code actions: quick fixes, imports, refactors         [go, actions]
+
+================================================================================================================================
+SEARCH AND QUICKFIX                                                                                               *cheat-search*
+
+|quickfix| commands start with `c`, |location-list| commands with `l`. |:grep| skips git-ignored files; a
+capital letter makes it case-sensitive.
+
+  :grep FooService        Search the whole project (from its root)              [grep]
+  :grep "Foo.*Service" my-project
+                          Regex, limited to one directory
+  :grep CTRL-R CTRL-W     Search the word under the cursor                      [CTRL-R inserts, CTRL-W the Word]
+  :grep -t java pattern   Only Java files (-g '*.yml' for a glob)               [type / glob]
+  :grep -w pattern        Whole words only                                      [word]
+  :grep -uu pattern       Include ignored files too (e.g. target/)              [u = unrestricted, twice = also hidden]
+  /pattern, n N           Search in the file, next / previous                   [n = next, N = reverse]
+  * #                     Search word under cursor forward / back
+  :copen / :cclose        Open / close the quickfix list                        [c = quickfix]
+  ]q [q                   Next / previous entry                                 [quickfix]
+  ]Q [Q                   Last / first entry                                    [uppercase = all the way]
+  CTRL-W <CR>             Open the entry under the cursor in a split            [window: open]
+  :colder / :cnewer       Earlier / later result lists                          [c + older / newer]
+  :cdo s/old/new/ | update
+                          Run a change on every entry                           [c + do: do it for each entry]
+  ]l [l, :lopen           Same, for the location list                           [location list]
+
+================================================================================================================================
+WINDOWS, PANES AND JUMPING BACK                                                                                  *cheat-windows*
+
+CTRL-H/J/K/L also crosses into tmux panes.
+
+  CTRL-H/J/K/L            Split or tmux pane left / down / up / right           [hjkl, the movement keys]
+  CTRL-W v / CTRL-W s     Split vertically / horizontally                       [vertical / split]
+  CTRL-W q / CTRL-W o     Close this window / close all others                  [quit / only]
+  CTRL-W =                Equalise window sizes                                 [equal]
+  CTRL-W _ / CTRL-W |     Maximise height / width                               [| looks like a column: the width one]
+  CTRL-W x                Swap with the next window                             [exchange]
+  CTRL-W r / CTRL-W R     Rotate windows down/right / up/left                   [rotate]
+  CTRL-W H / CTRL-W L     Move to far left / right: stacked -> side by side     [uppercase hjkl = move there]
+  CTRL-W K / CTRL-W J     Move to top / bottom: side by side -> stacked         [uppercase hjkl = move there]
+  CTRL-W T                Move window into its own tab page                     [Tab]
+  CTRL-O / CTRL-I         Back / forward through the jumplist                   [O = older]
+  `.  /  g;               Last change / step back through changes               [. = last change, as in the . repeat key]
+  mA then 'A              Set / jump to a file mark (uppercase = any file)      [mark]
+  CTRL-S (tmux)           Choose tmux session                                   [session]
+
+================================================================================================================================
+EDITING                                                                                                          *cheat-editing*
+
+  grn                     Rename symbol across the project                      [go, rename]
+  gra                     Code actions (refactor menu)                          [go, actions]
+  gcc / gc{motion}        Toggle comment (gcip = paragraph)                     [go comment; doubled = this line, like dd]
+  ]<Space> [<Space>       Add a blank line below / above                        [add Space below / above]
+  <leader>y p d           Yank / paste / delete via system clipboard            [the "+ register: + = the clipboard]
+  <leader>w <leader>W     Save / save all                                       [write / all]
+  <leader>q <leader>Q     Quit / quit without saving                            [quit / force]
+  jk                      Leave insert mode (CTRL-[ is the built-in)
+  .                       Repeat the last change
+  u / CTRL-R              Undo / redo                                           [undo / Redo]
+
+================================================================================================================================
+BUILD AND TEST                                                                                                     *cheat-build*
+
+:make runs the project's Maven or Gradle build into the quickfix list; run it from the project directory (|:tcd|).
+Shortcuts fill in the command for review and stay put (`:copen` for results).
+
+  <leader><leader>t       Test this class (or its FooTest) in its module        [test]
+  <leader><leader>T       Run all tests in this project                         [all Tests]
+  <leader><leader>b       Build this project, skipping tests                    [build]
+
+  :tcd my-project         Make this tab's directory the project                 [tab cd]
+  :make test              Run all its tests                                     [make]
+  :make -pl core test -Dtest=%:t:r
+                          Maven: this buffer's test class, one module           [project list; :t = tail, :r = root]
+  ... -Dtest=FooTest#method
+                          Maven: one test method
+  ... -am                 Maven: also build the modules it depends on           [also make]
+  :make install -DskipTests
+                          Maven: publish to ~/.m2 for dependent projects
+  :make :core:test --tests FooTest
+                          Gradle: one test class in one module
+  :make build -x test     Gradle: build without tests                           [x = exclude task]
+  :make                   Repeat the last build
+  :make! ...              Same, without jumping to the first error              [! = don't jump]
+  :copen, ]q [q           Step through errors and failures
+
+:make blocks Neovim; use a tmux pane for long builds.
+
+================================================================================================================================
+GIT                                                                                                                  *cheat-git*
+
+The sign column marks lines changed since the last commit.
+
+  ┃ green / ┃ blue / ▁ red
+                          Added / changed / deleted lines
+  :Blame                  Toggle blame; then pause on a v / V selection         [blame]
+  :!git add % / :!git commit
+                          Stage this file / commit (signs refresh)              [% = this file]
+  :term git blame %       Blame for the whole file                              [terminal]
+  :exe '!git log -L' .. line('.') .. ',+5:%'
+                          History of the next 5 lines                           [log of Lines]
+  :vert new | setl bt=nofile | r !git show HEAD:./#
+                          Last commit's version beside this one                 [# = alternate (previous) file]
+  :windo diffthis / :diffoff!
+                          Diff the two windows / stop diffing                   [window do]
+  ]c [c                   Next / previous change (in diff mode)                 [change]
+  do / dp                 Take the other side's version / put yours there       [diff obtain / diff put]
+
+================================================================================================================================
+SESSIONS                                                                                                        *cheat-sessions*
+
+`nvim -S` restores ./Session.vim and rewrites it on quit. `:tcd name` also finds projects beside the session.
+
+  :mks / :mks!            Save the session / overwrite it                       [make session]
+  nvim -S                 Start from ./Session.vim                              [Session]
+  nvim -S path/Session.vim
+                          Start from any project (restores its directory)
+  :mks! | %bd | source other/Session.vim
+                          Save this project, then switch to another
+  <prefix> I / <prefix> r Install tmux plugins / reload tmux config             [Install / reload]
+
+================================================================================================================================
+IDEAVIM TO NEOVIM                                                                                                *cheat-ideavim*
+
+  IdeaVim                 IntelliJ action                                       Neovim
+  ]e [e / ]w [w           Next error / warning                                  ]d [d
+  <leader>se              ShowErrorDescription                                  CTRL-W d
+  <leader>wp              Problems window                                       <leader>sd
+  <leader>sd              QuickJavaDoc                                          K
+  <leader>ss              FileStructurePopup                                    gO
+  gd                      Go to declaration                                     gd / CTRL-]
+  gi                      GotoImplementation                                    gri
+  gu                      ShowUsages                                            grr
+  gs                      GotoSuperMethod                                       gs (supertypes only)
+  gt                      GotoTest                                              -
+  <leader>rn              RenameElement                                         grn
+  <leader>rm              Refactor menu                                         gra
+  <leader>c               CommentByLineComment                                  gcc / gc
+  ]m [m                   MethodDown / Up                                       ]m [m
+  ]n [n                   Next / previous occurrence                            ]q [q
+  <leader>ff              GotoFile                                              :find
+  <leader>fc              GotoClass                                             :tjump
+  <leader>fr              RecentFiles                                           :browse oldfiles
+  <leader>fp              FindInPath                                            :grep
+  <leader>fg              NERDTree                                              :Ex
+  CTRL-H CTRL-L           Previous / next splitter                              CTRL-H CTRL-L
+  CTRL-J CTRL-K           Next / previous tab                                   ]b [b
+  <leader><leader>L / J   Split vertically / horizontally                       CTRL-W v / CTRL-W s
+  <CR> / <S-CR>           Blank line below / above                              ]<Space> / [<Space>
+  <leader>pr              Maven reimport                                        automatic on pom change
+  <leader>v*, ]v [v       Git actions                                           signs, blame, |cheat-git|
+  <leader>r*, d, b        Run, debug, breakpoints                               <leader><leader>t / T
+
+ vim:tw=128:ts=8:noet:ft=help:norl:

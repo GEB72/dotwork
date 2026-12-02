@@ -1,0 +1,121 @@
+set NERDTree 
+set surround
+set highlightedyank
+
+set relativenumber
+set scrolloff=10
+
+set ignorecase
+set smartcase
+set incsearch
+
+set timeout timeoutlen=750
+
+set visualbell
+
+nnoremap <SPACE> <Nop>
+let mapleader = "\<Space>"
+
+noremap <C-h> :action PrevSplitter<CR> 
+noremap <C-l> :action NextSplitter<CR> 
+noremap <C-j> :action NextTab<CR> 
+noremap <C-k> :action PreviousTab<CR> 
+
+nnoremap <CR> o<Esc>k
+nnoremap <S-CR> O<Esc>j
+
+inoremap jk <Esc>
+
+nnoremap <leader>q :action CloseContent<CR>
+nnoremap <leader>h :action HideActiveWindow<CR>
+
+nnoremap <leader><leader>d :action ToggleDistractionFreeMode<CR>
+nnoremap <leader><leader>z :action ToggleZenMode<CR>
+
+nnoremap <leader><leader>l :action MoveTabRight<CR>
+nnoremap <leader><leader>h :action MoveTabLeft<CR>
+nnoremap <leader><leader>L :action SplitVertically<CR>
+nnoremap <leader><leader>J :action SplitHorizontally<CR>
+nnoremap <leader><leader>s :action MoveEditorToOppositeTabGroup<CR>
+nnoremap <leader><leader>m :action MaximizeEditorInSplit<CR>
+
+nnoremap <leader>wf :action ActivateProjectToolWindow<CR>
+nnoremap <leader>wm :action ActivateBookmarksToolWindow<CR>
+nnoremap <leader>wr :action ActivateRunToolWindow<CR>
+nnoremap <leader>wb :action ActivateBuildToolWindow<CR>
+nnoremap <leader>ws :action ActivateServicesToolWindow<CR>
+nnoremap <leader>wd :action ActivateDebugToolWindow<CR>
+nnoremap <leader>wp :action ActivateProblemsToolWindow<CR>
+nnoremap <leader>wv :action ActivateVersionControlToolWindow<CR>
+nnoremap <leader>wt :action ActivateDatabaseToolWindow<CR>
+
+nnoremap <leader>fg :NERDTreeToggle<CR>
+nnoremap <leader>ft :action SelectInProjectView<CR>
+nnoremap <leader>ff :action GotoFile<CR>
+nnoremap <leader>fc :action GotoClass<CR>
+nnoremap <leader>fr :action RecentFiles<CR>
+nnoremap <leader>fp :action FindInPath<CR>
+
+nnoremap <leader>vm :action Git.Menu<CR>
+vnoremap <leader>vm :action Git.Menu<CR>
+nnoremap <leader>vb :action Git.Branches<CR>
+nnoremap <leader>vl :action Annotate<CR>
+nnoremap <leader>vs :action Git.Stash<CR>
+nnoremap <leader>vu :action Git.Unstash<CR>
+nnoremap <leader>vd :action Vcs.ShowDiffChangedLines<CR>
+vnoremap <leader>vd :action Vcs.ShowDiffChangedLines<CR>
+nnoremap <leader>va :action Git.FileActions<CR>
+vnoremap <leader>va :action Git.FileActions<CR>
+nnoremap <leader>vr :action Git.ResolveConflicts<CR>
+nnoremap <leader>vc :action ActivateCommitToolWindow<CR>
+nnoremap <leader>vp :action Vcs.Push<CR>
+
+nnoremap ]v :action VcsShowNextChangeMarker<CR>
+nnoremap [v :action VcsShowPrevChangeMarker<CR>
+vnoremap ]v :action VcsShowNextChangeMarker<CR>
+vnoremap [v :action VcsShowPrevChangeMarker<CR>
+
+nnoremap <leader>sd :action QuickJavaDoc<CR>
+nnoremap <leader>se :action ShowErrorDescription<CR>
+nnoremap <leader>ss :action FileStructurePopup<CR>
+
+nnoremap <leader>pr :action Maven.Reimport<CR>
+
+nnoremap <leader>r :action RunClass<CR>
+nnoremap <leader>R :action Run<CR>
+nnoremap <leader>rr :action Rerun<CR>
+nnoremap <leader>ra :action RunAnything<CR>
+nnoremap <leader>rk :action Stop<CR>
+
+nnoremap <leader>b :action ToggleLineBreakpoint<CR>
+nnoremap <leader>B :action ViewBreakpoints<CR>
+
+nnoremap <leader>d :action DebugClass<CR>
+nnoremap <leader>D :action Debug<CR>
+
+nnoremap <leader>c :action CommentByLineComment<CR>
+vnoremap <leader>c :action CommentByLineComment<CR>
+
+nnoremap gs :action GotoSuperMethod<CR>
+nnoremap gi :action GotoImplementation<CR>
+nnoremap gu :action ShowUsages<CR>
+nnoremap gt :action GotoTest<CR>
+
+nnoremap <leader>rn :action RenameElement<CR>
+nnoremap <leader>rd :action SafeDelete<CR>
+nnoremap <leader>rm :action Refactorings.QuickListPopupAction<CR>
+
+nnoremap ]m :action MethodDown<CR>
+nnoremap [m :action MethodUp<CR>
+
+nnoremap ]e :action GotoNextError<CR>
+nnoremap [e :action GotoPreviousError<CR>
+
+nnoremap ]n :action NextOccurence<CR>
+nnoremap [n :action PreviousOccurence<CR>
+
+nnoremap ]w :action GotoNextWarning<CR>
+nnoremap [w :action GotoPreviousWarning<CR>
+
+
+nnoremap <leader><leader>r :action IdeaVim.ReloadVimRc.reload<CR>

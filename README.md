@@ -1,0 +1,41 @@
+# dotwork
+
+## Packages
+
+`flake.nix` is the nix-darwin configuration for this Mac, mostly Homebrew formulae and casks. It covers everything the configs below need except the projects' JDK, which belongs with the employer and project (see `JAVA_HOME`). First run, after installing Nix:
+
+```sh
+sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake .#PANDORA
+```
+
+After that, from the repo root:
+
+```sh
+sudo darwin-rebuild switch --flake .#PANDORA
+```
+
+Flakes only see files git tracks, so `git add` a new file before rebuilding.
+
+## Configs
+
+Each top-level directory is a GNU Stow package. Run stow from the repo root, wherever it is cloned; `.stowrc` targets `~`:
+
+```sh
+stow kitty tmux nvim ideavim kanata
+```
+
+## Machine setup
+
+Machine- and project-specific values stay out of the repo. Set them as plain `export` lines in `~/.zshenv`, which every zsh reads.
+
+| Variable | Used by | Purpose |
+|---|---|---|
+| `JAVA_HOME` | jdtls, Maven, Gradle | JDK the projects build with; jdtls registers it as the project runtime |
+| `JDTLS_JAVA_HOME` | jdtls | JDK 21+ to run jdtls itself, when `JAVA_HOME` is older |
+| `MAVEN_SETTINGS` | jdtls | Maven `settings.xml` for dependency resolution |
+| `MAVEN_ARGS` | Maven 3.9+ | Standard Maven variable; e.g. `-s $MAVEN_SETTINGS` so `mvn` and `:make` use the same settings |
+| `NVIM_MAVEN_ARGS` / `NVIM_GRADLE_ARGS` | Neovim build shortcuts | Extra arguments, e.g. to skip slow checks |
+| `NVIM_BUILD_TOOL` | Neovim build shortcuts | `maven` or `gradle`, only for projects that have both build files |
+| `CDPATH` | zsh, Neovim | Directories `cd`/`:tcd` search; Neovim also adds the loaded session's directory |
+
+tmux installs tpm and its plugins on first start.
