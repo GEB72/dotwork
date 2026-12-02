@@ -2,16 +2,21 @@
 
 ## Packages
 
-`flake.nix` is the nix-darwin configuration for this Mac, mostly Homebrew formulae and casks. It covers everything the configs below need except the projects' JDK, which belongs with the employer and project (see `JAVA_HOME`). First run, after installing Nix:
+`flake.nix` Covers everything the configs below need except the projects' JDK (see `JAVA_HOME`). First run, after installing Nix:
 
 ```sh
-sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake .#PANDORA
+sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake .#work
 ```
 
 After that, from the repo root:
 
 ```sh
-sudo darwin-rebuild switch --flake .#PANDORA
+sudo darwin-rebuild switch --flake .#work
+```
+
+Alternatively, from anywhere:
+```sh
+sudo darwin-rebuild switch --flake $FLAKE
 ```
 
 Flakes only see files git tracks, so `git add` a new file before rebuilding.
@@ -37,5 +42,6 @@ Machine- and project-specific values stay out of the repo. Set them as plain `ex
 | `NVIM_MAVEN_ARGS` / `NVIM_GRADLE_ARGS` | Neovim build shortcuts | Extra arguments, e.g. to skip slow checks |
 | `NVIM_BUILD_TOOL` | Neovim build shortcuts | `maven` or `gradle`, only for projects that have both build files |
 | `CDPATH` | zsh, Neovim | Directories `cd`/`:tcd` search; Neovim also adds the loaded session's directory |
+| `FLAKE` | nix | UX for rebuilding nix-darwin without typing out the entire path
 
 tmux installs tpm and its plugins on first start.

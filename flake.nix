@@ -59,7 +59,7 @@
     };
   in
   {
-    darwinConfigurations."PANDORA" = nix-darwin.lib.darwinSystem {
+    darwinConfigurations.work = nix-darwin.lib.darwinSystem {
       modules = [ configuration ];
     };
   };
