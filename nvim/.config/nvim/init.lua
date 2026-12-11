@@ -29,10 +29,12 @@ vim.opt.path = { '.', '**' }
 vim.opt.wildignore:append({ '*/target/*', '*/build/*', '*/node_modules/*', '*/.git/*', '*.class' })
 vim.opt.wildoptions:append('fuzzy')
 if vim.fn.executable('rg') == 1 then
-  vim.opt.grepprg = 'rg --vimgrep --smart-case'
+  local rg_excludes = { '.git', '.venv', '.idea', 'Session.vim' }
+  local rg_scope = '--hidden ' .. table.concat(vim.tbl_map(function(glob) return "--glob '!" .. glob .. "'" end, rg_excludes), ' ')
+  vim.opt.grepprg = 'rg --vimgrep --smart-case ' .. rg_scope
 
   function _G.RgFind(arg, _)
-    local files = vim.fn.systemlist('rg --files --color=never')
+    local files = vim.fn.systemlist('rg --files --color=never ' .. rg_scope)
     if arg == '' then return files end
     local key = arg:find('/', 1, true) and function(f) return f end or vim.fs.basename
     return vim.fn.matchfuzzy(files, arg, { text_cb = key })
@@ -73,7 +75,6 @@ vim.diagnostic.config({
     on_jump = function(_, bufnr) vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false }) end,
   },
 })
-vim.keymap.set('n', '<leader>sd', vim.diagnostic.setqflist)
 
 -- Build
 local build_tools = {

@@ -34,7 +34,7 @@ return {
       },
       import = { maven = { enabled = true }, gradle = { enabled = true } },
       references = { includeDecompiledSources = true },
-      completion = { importOrder = { '#', 'java', 'javax', '' } },
+      completion = { importOrder = { '#', 'java', 'javax', '' }, postfix = { enabled = false } },
     },
   },
 }

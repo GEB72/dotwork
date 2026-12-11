@@ -124,7 +124,8 @@ Jumps show the message.
   ]d [d                   Next / previous diagnostic                            [diagnostic]
   ]D [D                   Last / first diagnostic in the file                   [uppercase = all the way]
   CTRL-W d                Show the message under the cursor                     [window: diagnostic (a float)]
-  <leader>sd              All problems into the quickfix list (rerun after fixing)[show diagnostics]
+  :lua vim.diagnostic.setqflist()
+                          All problems into quickfix (rerun after fixing)       [set quickfix list]
   :lua vim.diagnostic.setloclist()
                           Problems in this file only (]l [l to step)            [l = location list, per window]
   gra                     Code actions: quick fixes, imports, refactors         [go, actions]
@@ -254,7 +255,7 @@ IDEAVIM TO NEOVIM                                                               
   IdeaVim                 IntelliJ action                                       Neovim
   ]e [e / ]w [w           Next error / warning                                  ]d [d
   <leader>se              ShowErrorDescription                                  CTRL-W d
-  <leader>wp              Problems window                                       <leader>sd
+  <leader>wp              Problems window                                       :lua vim.diagnostic.setqflist()
   <leader>sd              QuickJavaDoc                                          K
   <leader>ss              FileStructurePopup                                    gO
   gd                      Go to declaration                                     gd / CTRL-]
